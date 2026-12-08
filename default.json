@@ -43,6 +43,13 @@
       "matchManagers": ["npm"],
       "matchDepTypes": ["devDependencies"],
       "groupName": "npm dev dependencies"
+    },
+    {
+      "description": "Devcontainer base image: Debian release is the major, image version the minor.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mcr.microsoft.com/devcontainers/base"],
+      "matchCurrentValue": "/^\\d+-debian-?\\d+$/",
+      "versioning": "regex:^(?<minor>\\d+)-debian(?<compatibility>-?)(?<major>\\d+)$"
     }
   ],
   "logLevelRemap": [
