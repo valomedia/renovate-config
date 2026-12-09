@@ -15,6 +15,9 @@
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "separateMajorMinor": true,
+  "devcontainer": {
+    "managerFilePatterns": ["/^\\.devcontainer/(?:[^/]+/)+devcontainer\\.json$/"]
+  },
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
