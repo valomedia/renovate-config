@@ -12,7 +12,7 @@
   ],
   "timezone": "Europe/Berlin",
   "labels": ["dependencies"],
-  "prConcurrentLimit": 1,
+  "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "separateMajorMinor": true,
   "devcontainer": {
