@@ -25,13 +25,24 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Update compileSdk and targetSdk together without changing minSdk.",
+      "description": "Update compileSdk and targetSdk together to the latest Android API level.",
       "managerFilePatterns": ["/^app/build\\.gradle\\.kts$/"],
       "matchStrings": [
         "(?:^|\\n)[ \\t]*(?:compileSdk|targetSdk)[ \\t]*=[ \\t]*(?<currentValue>\\d+)\\b"
       ],
       "depNameTemplate": "android-sdk",
       "datasourceTemplate": "custom.android-api",
+      "versioningTemplate": "regex:^(?<major>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Update minSdk to the oldest Android API level still receiving security updates.",
+      "managerFilePatterns": ["/^app/build\\.gradle\\.kts$/"],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*minSdk[ \\t]*=[ \\t]*(?<currentValue>\\d+)\\b"
+      ],
+      "depNameTemplate": "android-min-sdk",
+      "datasourceTemplate": "custom.android-supported-api",
       "versioningTemplate": "regex:^(?<major>\\d+)$"
     }
   ],
@@ -40,6 +51,12 @@
       "defaultRegistryUrlTemplate": "https://endoflife.date/api/v1/products/android/",
       "transformTemplates": [
         "{\"releases\": [result.releases.{\"version\": custom.apiVersion}]}"
+      ]
+    },
+    "android-supported-api": {
+      "defaultRegistryUrlTemplate": "https://endoflife.date/api/v1/products/android/",
+      "transformTemplates": [
+        "($api := $min(result.releases[isEol = false and releaseDate <= $substring($now(), 0, 10)].custom.apiVersion.$number()); {\"releases\": $exists($api) ? [{\"version\": $string($api)}] : []})"
       ]
     }
   },
@@ -56,6 +73,13 @@
       "matchCurrentVersion": ">=1.0.0",
       "automerge": true,
       "automergeType": "pr"
+    },
+    {
+      "description": "Require manual merging of minSdk updates because they drop support for older devices.",
+      "matchDatasources": ["custom.android-supported-api"],
+      "matchPackageNames": ["android-min-sdk"],
+      "automerge": false,
+      "rollbackPrs": false
     },
     {
       "description": "Group GitHub Actions updates.",
