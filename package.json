@@ -1,0 +1,13 @@
+{
+  "name": "@valomedia/renovate-config",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "devDependencies": {
+    "jsonata": "2.3.3"
+  }
+}
